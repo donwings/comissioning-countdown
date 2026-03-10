@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Commissioning Countdown</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: url("RPNGC_Logo.png") no-repeat center center fixed;
+      background-size: cover;
+      font-family: Helvetica, Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: white;
+    }
+    .countdown {
+      text-align: center;
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 10px;
+    }
+    .unit {
+      font-size: 28px;
+      margin: 10px 0;
+    }
+    .label {
+      color: blue;
+      font-weight: bold;
+      margin-right: 10px;
+    }
+    .value {
+      color: red;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="countdown">
+    <div class="unit"><span class="label">Months:</span><span class="value" id="months"></span></div>
+    <div class="unit"><span class="label">Weeks:</span><span class="value" id="weeks"></span></div>
+    <div class="unit"><span class="label">Days:</span><span class="value" id="days"></span></div>
+    <div class="unit"><span class="label">Hours:</span><span class="value" id="hours"></span></div>
+    <div class="unit"><span class="label">Minutes:</span><span class="value" id="minutes"></span></div>
+    <div class="unit"><span class="label">Seconds:</span><span class="value" id="seconds"></span></div>
+  </div>
+
+  <script>
+    const targetDate = new Date("October 2, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const months = Math.floor(days / 30);
+      const weeks = Math.floor(days / 7);
+      const hours = Math.floor((totalSeconds / 3600) % 24);
+      const minutes = Math.floor((totalSeconds / 60) % 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("months").textContent = months;
+      document.getElementById("weeks").textContent = weeks;
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
